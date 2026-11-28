@@ -100,6 +100,7 @@ import HistoryView from './components/HistoryView'
 import FileManager from './components/FileManager'
 
 import InsightsView from './components/InsightsView'
+import MoodForecast from './components/MoodForecast'
 
 
 function App() {
@@ -144,6 +145,7 @@ function App() {
                 ['sleep', 'Sleep'],
                 ['activities', 'Activities'],
                 ['insights', 'Insights'],
+                ['forecast', 'Mood Forecast'],
                 ['history', 'History'],
                 ['data', 'Data Management']
               ].map(([tab, label]) => (
@@ -174,6 +176,7 @@ function App() {
 
           {activeTab === 'history' && <HistoryView />}
           {activeTab === 'insights' && <InsightsView />}
+          {activeTab === 'forecast' && <MoodForecast />}
           {activeTab === 'sleep' && <SleepTracker />}
           {activeTab === 'activities' && <ActivitiesTracker />}
           {activeTab === 'data' && <FileManager />}
