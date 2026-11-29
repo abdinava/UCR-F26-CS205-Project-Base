@@ -101,7 +101,7 @@ import FileManager from './components/FileManager'
 
 import InsightsView from './components/InsightsView'
 import MoodForecast from './components/MoodForecast'
-
+import WellnessWrapped from './components/WellnessWrapped'
 
 function App() {
   const [activeTab, setActiveTab] = useState('dashboard')
@@ -147,6 +147,7 @@ function App() {
                 ['insights', 'Insights'],
                 ['forecast', 'Mood Forecast'],
                 ['history', 'History'],
+                ['wrapped', 'Wrapped'],
                 ['data', 'Data Management']
               ].map(([tab, label]) => (
                 <button
@@ -179,6 +180,7 @@ function App() {
           {activeTab === 'forecast' && <MoodForecast />}
           {activeTab === 'sleep' && <SleepTracker />}
           {activeTab === 'activities' && <ActivitiesTracker />}
+          {activeTab === 'wrapped' && <WellnessWrapped />}
           {activeTab === 'data' && <FileManager />}
         </div>
       </div>

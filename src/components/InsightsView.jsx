@@ -14,7 +14,7 @@ const round = (n) => (n === null ? null : Number(n.toFixed(2)))
 const maxBy = (items, fn) => (items.length ? items.reduce((a, b) => (fn(b) > fn(a) ? b : a)) : null)
 const minBy = (items, fn) => (items.length ? items.reduce((a, b) => (fn(b) < fn(a) ? b : a)) : null)
 
-// Hours since midnight; bedtimes after midnight count as 24+ so 11pm and 1am average to midnight
+
 function clockHours(value, isBedtime) {
   const d = new Date(value)
   const h = d.getHours() + d.getMinutes() / 60
@@ -35,7 +35,7 @@ function byWeekday(items, dateFn, valueFn, combine = average) {
   })
 }
 
-// Pearson correlation coefficient: -1 (opposite) to 1 (move together)
+//pearson correlation coefficient: -1 (opposite) to 1
 function correlation(points) {
   if (points.length < 3) return null
   const mx = average(points.map(p => p.x))
@@ -144,7 +144,6 @@ function InsightsView() {
     const moodsByDay = {}
     moodEntries.forEach(e => (moodsByDay[e.date] ??= []).push(e.mood))
 
-    // Consecutive days with a mood log, ending today (or yesterday if today isn't logged yet)
     let streak = 0
     const cursor = new Date()
     if (!moodsByDay[dayKey(cursor)]) cursor.setDate(cursor.getDate() - 1)
@@ -231,7 +230,6 @@ function InsightsView() {
     const dayMood = (key) => (mood.moodsByDay[key] ? average(mood.moodsByDay[key]) : null)
     const activeDays = new Set(activityEntries.map(a => dayKey(a.date)))
 
-    // Each night's sleep is paired with the mood of the day you woke up
     const sleepMood = sleepEntries
       .map(s => ({ hours: s.duration, quality: s.quality, mood: dayMood(dayKey(s.wakeTime)) }))
       .filter(p => p.mood !== null)
@@ -240,7 +238,7 @@ function InsightsView() {
     const activeMood = average(moodDays.filter(d => activeDays.has(d)).map(dayMood))
     const restMood = average(moodDays.filter(d => !activeDays.has(d)).map(dayMood))
 
-    // A night belongs to the evening it started: shifting bedtime back 6h maps 1am to the previous day
+
     const followsActiveDay = (s) => activeDays.has(dayKey(new Date(s.bedtime).getTime() - 6 * 3600000))
     const activeSleep = average(sleepEntries.filter(followsActiveDay).map(s => s.quality))
     const restSleep = average(sleepEntries.filter(s => !followsActiveDay(s)).map(s => s.quality))

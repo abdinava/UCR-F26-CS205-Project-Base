@@ -9,18 +9,23 @@ import mood3 from '../assets/moods/mood-3.png'
 import mood4 from '../assets/moods/mood-4.png'
 import mood5 from '../assets/moods/mood-5.png'
 
+
+
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const MOOD_LABELS = { 1: 'Very Low', 2: 'Low', 3: 'Neutral', 4: 'Good', 5: 'Excellent' }
 const MOOD_IMAGES = { 1: mood1, 2: mood2, 3: mood3, 4: mood4, 5: mood5 }
 const MIN_DAYS = 10
-const RIDGE = 1 // shrinks each effect toward 0 so a few unusual days can't dominate the model
+const RIDGE = 1 
 
 const dayKey = (value) => new Date(value).toLocaleDateString('en-US')
 const average = (nums) => (nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : null)
 const clampMood = (m) => Math.min(5, Math.max(1, m))
 const signed = (n) => `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(2)}`
 
-// Solves A·x = b with Gaussian elimination (partial pivoting)
+
+
+
+// Solves A·x = b with Gaussian elimination  
 function solve(A, b) {
   const n = b.length
   const M = A.map((row, i) => [...row, b[i]])
@@ -37,7 +42,7 @@ function solve(A, b) {
   return M.map((row, i) => row[n] / row[i])
 }
 
-// Ridge regression: minimizes squared error + RIDGE·(coefficients²), intercept (column 0) not penalized
+// Ridge regression
 function fitRidge(X, y) {
   const k = X[0].length
   const XtX = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) =>
@@ -49,8 +54,8 @@ function fitRidge(X, y) {
 function MoodForecast() {
   const { moodEntries, sleepEntries, activityEntries } = useHealthData()
   const [dayOffset, setDayOffset] = useState(1)
-  const [plannedSleep, setPlannedSleep] = useState(null) // null = use your typical sleep for that day
-  const [plannedActive, setPlannedActive] = useState(null) // null = use your typical habit for that day
+  const [plannedSleep, setPlannedSleep] = useState(null) 
+  const [plannedActive, setPlannedActive] = useState(null) 
 
   const model = useMemo(() => {
     const moodsByDay = {}
@@ -150,7 +155,7 @@ function MoodForecast() {
   return (
     <div className="space-y-6">
       <div className="bg-white rounded-lg shadow-lg p-6">
-        <h2 className="text-2xl font-semibold text-gray-800">🔮 Mood Forecast</h2>
+        <h2 className="text-2xl font-semibold text-gray-800">Mood Forecast</h2>
         <p className="text-sm text-gray-600 mt-1">
           Predicts your mood from your own patterns: day of the week, sleep the night before
           {model.useActive ? ', and whether you do an activity' : ''}. Change the plan to see what-if scenarios.
@@ -266,12 +271,12 @@ function MoodForecast() {
         <h3 className="text-xl font-semibold text-gray-800">What drives your mood</h3>
         <p className="text-sm text-gray-600 mt-1">What the model learned from your data</p>
         <ul className="mt-4 space-y-2 text-gray-700">
-          <li>😴 Each extra hour of sleep changes your mood by <strong>{signed(model.sleepEffect)}</strong></li>
+          <li>Each extra hour of sleep changes your mood by <strong>{signed(model.sleepEffect)}</strong></li>
           {model.useActive && (
-            <li>🏃 Doing an activity changes your mood by <strong>{signed(model.activeEffect)}</strong></li>
+            <li>Doing an activity changes your mood by <strong>{signed(model.activeEffect)}</strong></li>
           )}
-          <li>📅 Best day: <strong>{model.bestDay.label}</strong> ({signed(model.bestDay.value)} vs a typical day)</li>
-          <li>📅 Toughest day: <strong>{model.worstDay.label}</strong> ({signed(model.worstDay.value)} vs a typical day)</li>
+          <li>Best day: <strong>{model.bestDay.label}</strong> ({signed(model.bestDay.value)} vs a typical day)</li>
+          <li>Toughest day: <strong>{model.worstDay.label}</strong> ({signed(model.worstDay.value)} vs a typical day)</li>
         </ul>
         <p className="text-xs text-gray-500 mt-4">
           Trained on {model.trainingDays} days · past predictions were off by about ±{model.error.toFixed(1)} on average.

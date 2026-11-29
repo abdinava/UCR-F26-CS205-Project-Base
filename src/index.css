@@ -134,3 +134,13 @@ body {
 .dark .recharts-tooltip-label {
   color: #f3f4f6 !important;
 }
+
+/* Wellness Wrapped slide entrance animation */
+@keyframes wrapped-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.wrapped-slide {
+  animation: wrapped-in 0.5s ease-out;
+}
