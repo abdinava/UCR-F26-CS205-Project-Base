@@ -103,6 +103,10 @@ import InsightsView from './components/InsightsView'
 import MoodForecast from './components/MoodForecast'
 import WellnessWrapped from './components/WellnessWrapped'
 
+// fire base stuff
+import CloudSync from './components/CloudSync'
+
+
 function App() {
   const [activeTab, setActiveTab] = useState('dashboard')
   const [darkMode, setDarkMode] = useState(
@@ -130,12 +134,15 @@ function App() {
               </p>
             </div>
 
-            <button
-              onClick={toggleDarkMode}
-              className="px-4 py-2 rounded-lg bg-white text-gray-800 shadow hover:bg-gray-100"
-            >
-              {darkMode ? '☀️ Light Mode' : '🌙 Dark Mode'}
-            </button>
+            <div className="flex items-start gap-3">
+              <CloudSync />
+                <button
+                  onClick={toggleDarkMode}
+                  className="px-4 py-2 rounded-lg bg-white text-gray-800 shadow hover:bg-gray-100"
+                >
+                  {darkMode ? '☀️ Light Mode' : '🌙 Dark Mode'}
+                </button>
+            </div>
           </header>
 
           <div className="mb-6 border-b border-gray-200">
