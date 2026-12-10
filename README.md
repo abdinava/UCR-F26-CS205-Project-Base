@@ -38,7 +38,7 @@ The app works without Firebase. Your data is then saved only in your browser. To
    copy env.example .env.local    # Windows
    ```
 3. Fill in the values from Firebase console -> Project settings -> Your apps -> SDK setup and configuration.
-4. In the Firebase console, turn on **Google** as a sign-in method (Security -> Authentication -> Sign-in method).
+4. In the Firebase console, turn on Google as a sign-in method (Security -> Authentication -> Sign-in method).
 5. Create a Firestore database and paste the contents of `firestore.rules` into its Rules tab.
 6. Restart `npm run dev`.
  
