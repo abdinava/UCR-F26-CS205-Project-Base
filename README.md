@@ -1,5 +1,54 @@
 # CS205 Final Project (Fall 2026): AI-Assisted Feature Development
 
+# Health & Wellness Tracker
+ 
+CS205 Final Project (Fall 2026). We extended the starter mood-tracking app into a health and wellness app using AI coding agents. See [AI_USAGE.md](AI_USAGE.md) for how we used them.
+ 
+## Features
+ 
+- **Mood Tracker:** log your mood on a 1–5 scale (from the starter app).
+- **Sleep Tracker:** log bedtime, wake time and sleep quality, with graphs.
+- **Activities Tracker:** log activities, how long they lasted and how much you enjoyed them, with graphs.
+- **Dark Mode:** switch between light and dark themes.
+- **Insights:** stats for mood, sleep and activities, plus charts showing how sleep and activities relate to mood.
+- **Mood Forecast:** predicts upcoming mood from your past data using ridge regression.
+- **Wellness Wrapped:** a slideshow summary of your month.
+- **Cloud Sync:** sign in with Google to save your data to Firebase. Each user can only access their own data.
+- **Data Management:** export and import your data as JSON. `example-data.json` has sample data.
+ 
+## Running the App
+ 
+Requires Node.js 18 or newer.
+ 
+```bash
+npm install
+npm run dev
+```
+ 
+Then open `http://localhost:5173`.
+ 
+## Firebase Setup (optional)
+ 
+The app works without Firebase. Your data is then saved only in your browser. To turn on cloud sync:
+ 
+1. Create a Firebase project and add a web app.
+2. Copy `env.example` to a new file named `.env.local`:
+   ```bash
+   cp env.example .env.local      # Mac/Linux
+   copy env.example .env.local    # Windows
+   ```
+3. Fill in the values from Firebase console → Project settings → Your apps → SDK setup and configuration.
+4. In the Firebase console, turn on **Google** as a sign-in method (Security → Authentication → Sign-in method).
+5. Create a Firestore database and paste the contents of `firestore.rules` into its Rules tab.
+6. Restart `npm run dev`.
+ 
+`.env.local` is gitignored, so your keys are never committed.
+ 
+## Tech Stack
+ 
+React 18, Vite 5, Tailwind CSS, Recharts and Firebase (Authentication + Firestore).
+
+
 ## Overview
 
 For this final project, you will use **AI coding agents** to extend a simple Mood Tracking web application into a more full-featured health and wellness platform. The base app lets users log their mood on a 1-5 scale, view daily/weekly graphs, and import/export data as JSON.
