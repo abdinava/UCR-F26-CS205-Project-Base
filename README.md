@@ -8,7 +8,7 @@ CS205 Final Project (Fall 2026). We extended the starter mood-tracking app into 
  
 - **Mood Tracker:** log your mood on a 1–5 scale (from the starter app).
 - **Sleep Tracker:** log bedtime, wake time and sleep quality, with graphs.
-- **Activities Tracker:** log activities, how long they lasted and how much you enjoyed them, with graphs.
+- **Activities Tracker:** log activities, how long they lasted and how much you enjoyed them, with graph.
 - **Dark Mode:** switch between light and dark themes.
 - **Insights:** stats for mood, sleep and activities, plus charts showing how sleep and activities relate to mood.
 - **Mood Forecast:** predicts upcoming mood from your past data using ridge regression.
@@ -27,18 +27,18 @@ npm run dev
  
 Then open `http://localhost:5173`.
  
-## Firebase Setup (optional)
+## Firebase Setup
  
 The app works without Firebase. Your data is then saved only in your browser. To turn on cloud sync:
  
 1. Create a Firebase project and add a web app.
 2. Copy `env.example` to a new file named `.env.local`:
    ```bash
-   cp env.example .env.local      # Mac/Linux
+   cp env.example .env.local      # Mac / Linux
    copy env.example .env.local    # Windows
    ```
-3. Fill in the values from Firebase console → Project settings → Your apps → SDK setup and configuration.
-4. In the Firebase console, turn on **Google** as a sign-in method (Security → Authentication → Sign-in method).
+3. Fill in the values from Firebase console -> Project settings -> Your apps -> SDK setup and configuration.
+4. In the Firebase console, turn on **Google** as a sign-in method (Security -> Authentication -> Sign-in method).
 5. Create a Firestore database and paste the contents of `firestore.rules` into its Rules tab.
 6. Restart `npm run dev`.
  
@@ -47,7 +47,6 @@ The app works without Firebase. Your data is then saved only in your browser. To
 ## Tech Stack
  
 React 18, Vite 5, Tailwind CSS, Recharts and Firebase (Authentication + Firestore).
-
 
 ## Overview
 
