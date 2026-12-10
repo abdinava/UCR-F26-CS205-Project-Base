@@ -1,31 +1,36 @@
+//signs in the user in with google and automatically saves.
+
+
+
 import { useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth'
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore'
 import { auth, db, googleProvider, isFirebaseConfigured } from '../firebase'
 import { useHealthData } from '../context/HealthDataContext'
 
-const SAVE_DELAY_MS = 1000 // wait for a pause in edits so quick changes become one write
+
+
+const SAVE_DELAY_MS = 1000 
 
 const STATUS_TEXT = {
   loading: 'Loading from cloud…',
   saving: 'Saving…',
-  saved: '☁️ Synced',
-  error: '⚠️ Sync error'
+  saved: 'Synced',
+  error: 'Sync error'
 }
 
-// Signs the user in with Google and keeps their data in Firestore at users/{uid}.
-// While signed in, the cloud copy is the source of truth: it is loaded on sign-in / app start,
-// and every change afterwards is saved back automatically.
 function CloudSync() {
   const { moodEntries, sleepEntries, activityEntries, setAllData } = useHealthData()
   const [user, setUser] = useState(null)
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
-  const readyRef = useRef(false) // true once this user's cloud data has been loaded
+  const readyRef = useRef(false) 
   const dataRef = useRef(null)
   dataRef.current = { moodEntries, sleepEntries, activityEntries }
 
-  // React to sign-in / sign-out (Firebase remembers the user between visits)
+
+
+  
   useEffect(() => {
     if (!isFirebaseConfigured) return
     return onAuthStateChanged(auth, async (signedInUser) => {
@@ -44,7 +49,7 @@ function CloudSync() {
         if (snapshot.exists()) {
           setAllData(snapshot.data())
         } else {
-          // First sign-in: upload whatever is already stored on this device
+          
           await setDoc(ref, { ...dataRef.current, lastSaved: serverTimestamp() })
         }
         readyRef.current = true
@@ -57,7 +62,8 @@ function CloudSync() {
     })
   }, [])
 
-  // Save to the cloud shortly after any change
+
+
   useEffect(() => {
     if (!user || !readyRef.current) return
     const timer = setTimeout(async () => {

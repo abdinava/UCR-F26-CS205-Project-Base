@@ -1,3 +1,5 @@
+// Wellnesswrapped page, give the user a "wrapped" a summary of stats about the user covering the last 30 days of recorded data.
+
 import { useEffect, useMemo, useState } from 'react'
 import { useHealthData } from '../context/HealthDataContext'
 
@@ -12,6 +14,8 @@ const GRADIENTS = [
   'from-violet-600 via-fuchsia-600 to-pink-600'
 ]
 
+
+
 const dayKey = (value) => new Date(value).toLocaleDateString('en-US')
 const monthKey = (value) => {
   const d = new Date(value)
@@ -25,6 +29,9 @@ const sum = (nums) => nums.reduce((a, b) => a + b, 0)
 const average = (nums) => (nums.length ? sum(nums) / nums.length : null)
 const maxBy = (items, fn) => (items.length ? items.reduce((a, b) => (fn(b) > fn(a) ? b : a)) : null)
 const prettyDate = (value) => new Date(value).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+
+
+
 
 
 function bedtimeHours(value) {
@@ -294,12 +301,12 @@ function WellnessWrapped() {
   }, [month, moodEntries, sleepEntries, activityEntries])
 
   const last = slides.length - 1
-  const current = Math.min(index, last) // stays valid if the data changes
+  const current = Math.min(index, last) 
   const go = (i) => setIndex(Math.max(0, Math.min(last, i)))
 
   useEffect(() => {
     const onKey = (e) => {
-      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return // don't hijack form controls
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return 
       if (e.key === 'ArrowRight') setIndex(i => Math.min(last, i + 1))
       if (e.key === 'ArrowLeft') setIndex(i => Math.max(0, i - 1))
     }

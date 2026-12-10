@@ -1,8 +1,13 @@
+// The inisghts tab, made to display some infromation and statistics 
+
+
 import { useMemo } from 'react'
 import {
   BarChart, Bar, ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer
 } from 'recharts'
 import { useHealthData } from '../context/HealthDataContext'
+
+
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const TIMES_OF_DAY = [['Night', 0, 5], ['Morning', 5, 12], ['Afternoon', 12, 17], ['Evening', 17, 24]]
@@ -13,6 +18,8 @@ const average = (nums) => (nums.length ? sum(nums) / nums.length : null)
 const round = (n) => (n === null ? null : Number(n.toFixed(2)))
 const maxBy = (items, fn) => (items.length ? items.reduce((a, b) => (fn(b) > fn(a) ? b : a)) : null)
 const minBy = (items, fn) => (items.length ? items.reduce((a, b) => (fn(b) < fn(a) ? b : a)) : null)
+
+
 
 
 function clockHours(value, isBedtime) {
@@ -27,7 +34,7 @@ function formatClock(hours) {
   return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
 }
 
-// Average of valueFn per weekday, using dateFn to pick each item's day
+
 function byWeekday(items, dateFn, valueFn, combine = average) {
   return WEEKDAYS.map((label, i) => {
     const values = items.filter(x => new Date(dateFn(x)).getDay() === i).map(valueFn)
@@ -35,7 +42,7 @@ function byWeekday(items, dateFn, valueFn, combine = average) {
   })
 }
 
-//pearson correlation coefficient: -1 (opposite) to 1
+
 function correlation(points) {
   if (points.length < 3) return null
   const mx = average(points.map(p => p.x))

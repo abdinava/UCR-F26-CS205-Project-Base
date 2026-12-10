@@ -1,9 +1,11 @@
+//connects this app with firebase.
+
 import { initializeApp } from 'firebase/app'
 import { getAuth, GoogleAuthProvider } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
 
-// Values come from .env.local (never committed). This config only identifies the project;
-// access to data is protected by Firebase Authentication + Firestore security rules.
+
+
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -16,7 +18,7 @@ const firebaseConfig = {
 let auth = null
 let db = null
 
-// If the config is missing or invalid, cloud sync is turned off but the rest of the app keeps working
+
 if (firebaseConfig.apiKey && firebaseConfig.projectId) {
   try {
     const app = initializeApp(firebaseConfig)

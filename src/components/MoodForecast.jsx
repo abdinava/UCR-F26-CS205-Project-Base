@@ -1,3 +1,6 @@
+//mood forecast tab, using some basic regression, predicts the users mood given the amount of hours slept.
+
+
 import { useMemo, useState } from 'react'
 import {
   BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine
@@ -25,7 +28,6 @@ const signed = (n) => `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(2)}`
 
 
 
-// Solves A·x = b with Gaussian elimination  
 function solve(A, b) {
   const n = b.length
   const M = A.map((row, i) => [...row, b[i]])
@@ -64,7 +66,7 @@ function MoodForecast() {
     sleepEntries.forEach(s => (sleepByWakeDay[dayKey(s.wakeTime)] ??= []).push(s.duration))
     const activeDays = new Set(activityEntries.map(a => dayKey(a.date)))
 
-    // One training row per day that has both a mood and the sleep from the night before
+
     const days = Object.keys(moodsByDay)
       .filter(d => sleepByWakeDay[d])
       .map(d => ({
