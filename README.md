@@ -11,8 +11,8 @@ CS205 Final Project (Fall 2026). We extended the starter mood-tracking app into 
 - **Activities Tracker:** log activities, how long they lasted and how much you enjoyed them, with graph.
 - **Dark Mode:** switch between light and dark themes.
 - **Insights:** stats for mood, sleep and activities, plus charts showing how sleep and activities relate to mood.
-- **Mood Forecast:** predicts upcoming mood from your past data using ridge regression.
-- **Wellness Wrapped:** a slideshow summary of your month.
+- **Mood Forecast:** predicts upcoming mood from your past data using regression.
+- **Wellness Wrapped:** a slideshow summary of your month, with fun stats!
 - **Cloud Sync:** sign in with Google to save your data to Firebase. Each user can only access their own data.
 - **Data Management:** export and import your data as JSON. `example-data.json` has sample data.
  
@@ -41,8 +41,6 @@ The app works without Firebase. Your data is then saved only in your browser. To
 4. In the Firebase console, turn on Google as a sign-in method (Security -> Authentication -> Sign-in method).
 5. Create a Firestore database and paste the contents of `firestore.rules` into its Rules tab.
 6. Restart `npm run dev`.
- 
-`.env.local` is gitignored, so your keys are never committed.
  
 ## Tech Stack
  
