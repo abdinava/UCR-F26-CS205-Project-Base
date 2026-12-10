@@ -20,6 +20,10 @@
 - ChatGPT (OpenAI)
 
 **How it helped:**
-- Wrote code and helped with adding the SleepTracker and the ActivitiesTracker.
+- Analyzed and explained the existing codebase.
+- Helped guide me through setting up the repository and running it on a local server for testing
+- Helped plan the SleepTracker and ActivitiesTracker modules.
+- Wrote code and helped with adding the SleepTracker, the ActivitiesTracker and Dark Mode.
+- Explained the code that it wrote
 
-**Limitations:** to avoid the issues in the projects "AI Agent Shortcomings" section, I pasted in the assignment requirements and told it to write minimal code in the style of *Clean Code* by Robert C. Martin.
+**Limitations:** to avoid the issues in the projects "AI Agent Shortcomings" section, I pasted in the assignment requirements and told it to write minimal code in the style of *Clean Code* by Robert C. Martin and occasionally asked it to justify the programming choices it made if it included anything I wasn't immediately familiar with.
